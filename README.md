@@ -30,8 +30,7 @@ It started with a set-top box that stuttered on home videos. With rearranged cop
 You need Python 3.11+ and [ffmpeg](https://ffmpeg.org) 6 or newer. There are no other dependencies.
 
 ```sh
-git clone https://github.com/nipunnair/unstutter && cd unstutter
-uv tool install .          # or: pipx install .
+uv tool install git+https://github.com/nipunnair/unstutter   # or: pipx install git+https://...
 
 unstutter demo test.mp4    # makes a badly laid out test video
 unstutter bench test.mp4   # shows the difference
@@ -54,6 +53,24 @@ unstutter fix ~/Videos --out ~/Videos-fixed
 - `check` reads only the file's index, so size hardly matters. Exit code 1 means it found some; `--json` is for scripts.
 - `fix` never changes originals. It compares checksums of the compressed sound and picture before keeping a copy.
 - Running `fix` again skips what is already done.
+
+### From Python
+
+```sh
+pip install git+https://github.com/nipunnair/unstutter
+```
+
+```python
+from pathlib import Path
+from unstutter.fix import fix
+from unstutter.layout import inspect
+
+video = Path("holiday.mov")
+if inspect(video).scattered:          # raises NotReadable if it is not an ordinary MP4/MOV
+    fix(video, Path("fixed/holiday.mov"))   # raises FixFailed; the original is only read
+```
+
+`inspect` needs only Python. `fix` needs ffmpeg. This is version 0.1, so names may still change.
 
 ## Will it help me?
 
