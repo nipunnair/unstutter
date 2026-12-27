@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unstutter"
+version = "0.1.0"
+description = "Find and fix MP4/MOV videos that stutter over a network because sound and picture are stored far apart"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["mp4", "mov", "ffmpeg", "stutter", "interleaving", "immich", "jellyfin", "plex", "self-hosted"]
+
+[project.scripts]
+unstutter = "unstutter.cli:main"
