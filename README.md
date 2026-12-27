@@ -13,6 +13,8 @@ phone:  [picture picture picture picture][sound sound sound sound][picture pictu
 fixed:  [picture][sound][picture][sound][picture][sound][picture][sound][picture] ...
 ```
 
+📖 **The story behind it:** [Why Your Phone Videos Stutter on the TV (and Why Faststart Doesn't Fix It)](https://nipunnair.hashnode.dev/why-your-phone-videos-stutter-on-the-tv-and-why-faststart-doesn-t-fix-it)
+
 ## Results
 
 24 phone and camera videos of 30–120 MB, picked at random from a real photo library, played over HTTP by ffmpeg:
